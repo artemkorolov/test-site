@@ -5,9 +5,9 @@
   Будова (одна колонка, як на телефоні; на комп'ютері — картка по центру):
     1) шапка: угорі ліворуч іконки Viber · Telegram · Дзвінок, праворуч «Увійти»; логотип, назва з підписом,
        кнопки «Отримати асистента» і «Зателефонувати»
-    2) оберіть асистента: картки поруч, гортаються свайпом (видно, що входить, легко порівняти); «Обрати» на картці;
-       під картками — «Додатково: Супровід батьків», розкривається на місці (<details>, без JS)
-    3) телефон: одна форма — показує обраного асистента, поле +380 і «Отримати асистента»
+    2) оберіть асистента: картки поруч, гортаються свайпом (видно, що входить, легко порівняти); «Обрати» на картці
+    3) телефон: одна форма — показує обраного асистента, поле +380, галочка «Додати «Супровід батьків»» (необов'язково)
+       і «Отримати асистента»
     4) коротко: «Хто такий асистент?», 103, документи
   Стилі: класи Tailwind; кольори й готові класи — у src/input.css. Після зміни класів: npm run build
   Скрипт: js/main.js — крапки під картками; «Обрати» → назва у формі; «Отримати» перевіряє вибір і номер, показує «Дякуємо!» (макет)
@@ -152,21 +152,6 @@
           <span class="on h-2 w-2 rounded-full bg-line transition-all [&.on]:w-5.5 [&.on]:bg-green"></span>
           <span class="h-2 w-2 rounded-full bg-line transition-all [&.on]:w-5.5 [&.on]:bg-green"></span>
         </div>
-
-        <!-- Окремий пакет: одразу під картками, розкривається на місці (<details>, без вікон і JS) -->
-        <details class="group mt-1 overflow-hidden rounded-2xl border-[1.5px] border-dashed border-blue-line bg-white open:border-solid">
-          <summary class="flex cursor-pointer list-none items-center gap-3 p-3.5 [&::-webkit-details-marker]:hidden">
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-blue-soft text-blue"><svg class="icon size-6" aria-hidden="true"><use href="#i-family"/></svg></span>
-            <span class="flex-1 leading-tight"><span class="block text-[13px] font-bold tracking-wide text-muted uppercase">Додатково</span><b class="text-[17px]">Супровід батьків</b></span>
-            <svg class="icon size-5 text-muted transition-transform group-open:rotate-90" aria-hidden="true"><use href="#i-chevron"/></svg>
-          </summary>
-          <div class="flex flex-col gap-3 px-3.5 pb-4">
-            <ul class="divide-y divide-line rounded-xl bg-[#F6F9FB] px-3 py-1 text-[15px]">
-              <li class="flex items-start gap-2 py-2.5 leading-snug"><svg class="icon mt-0.5 size-[18px] text-green" aria-hidden="true"><use href="#i-check"/></svg>Онлайн-зв’язок з асистентом 24/7</li>
-            </ul>
-            <a href="tel:+380440000000" class="btn btn-ghost min-h-13 w-full rounded-xl text-[17px] active:scale-[.98]"><svg class="icon size-5" aria-hidden="true"><use href="#i-phone"/></svg>Дізнатися</a>
-          </div>
-        </details>
       </section>
 
       <!-- ===== 3. Телефон: одна форма для обраного асистента ===== -->
@@ -175,6 +160,12 @@
         <label class="flex min-h-13 items-center rounded-xl border-[1.5px] border-line bg-white transition focus-within:border-green">
           <span class="border-r border-line px-3.5 text-[18px] font-semibold text-muted">+380</span>
           <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Номер телефону" aria-label="Номер телефону" class="min-w-0 flex-1 bg-transparent px-3.5 py-3.5 text-[18px] outline-none placeholder:text-[#9AA5A0]">
+        </label>
+        <!-- Додатковий пакет: необов'язкова галочка (name="addon"; поки лише макет, js/main.js її не перевіряє) -->
+        <label class="flex cursor-pointer items-center gap-3 rounded-xl border-[1.5px] border-line bg-white p-3.5 transition select-none has-checked:border-green has-checked:bg-green-soft">
+          <input type="checkbox" name="addon" value="parents" class="size-6 shrink-0 cursor-pointer accent-green">
+          <span class="flex-1 leading-tight"><b class="block text-[16px]">Додати «Супровід батьків»</b><span class="text-[14px] text-muted">Асистент 24/7 для ваших рідних</span></span>
+          <svg class="icon size-6 shrink-0 text-blue" aria-hidden="true"><use href="#i-family"/></svg>
         </label>
         <button type="submit" class="btn btn-green min-h-14 w-full rounded-xl text-[18px] active:scale-[.98]">Отримати асистента</button>
         <p id="consent" class="text-center text-sm text-muted">Натискаючи кнопку, ви погоджуєтеся з <a href="#" class="underline">Умовами</a>.</p>
